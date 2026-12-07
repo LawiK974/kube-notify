@@ -17,16 +17,14 @@ def send_discord_webhook(
     headers = {"Content-Type": "application/json"}
 
     data = {
-        "embeds": [
-            {
-                "title": title,
-                "description": description,
-                "fields": [
-                    {"name": key, "value": value, "inline": True}
-                    for key, value in fields.items()
-                ],
-            }
-        ]
+        "embeds": [{
+            "title": title,
+            "description": description,
+            "fields": [
+                {"name": key, "value": value, "inline": True}
+                for key, value in fields.items()
+            ],
+        }]
     }
     # Optionally add username and avatar_url to customize the webhook message sender
     if username:

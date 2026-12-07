@@ -23,27 +23,23 @@ def fake_pods() -> dict[str, client.V1Pod]:
             ),
             status=client.V1PodStatus(
                 container_statuses=[
-                    client.V1ContainerStatus(
-                        **{
-                            **e,
-                            "last_state": client.V1ContainerState(
-                                terminated=(
-                                    client.V1ContainerStateTerminated(
-                                        **{
-                                            "finished_at": (
-                                                datetime.datetime.now(
-                                                    datetime.UTC
-                                                ).replace(tzinfo=None)
-                                            ),
-                                            **e.get("last_state", {}).get("terminated"),
-                                        }
-                                    )
-                                    if e.get("last_state", {}).get("terminated")
-                                    else None
-                                )
-                            ),
-                        }
-                    )
+                    client.V1ContainerStatus(**{
+                        **e,
+                        "last_state": client.V1ContainerState(
+                            terminated=(
+                                client.V1ContainerStateTerminated(**{
+                                    "finished_at": (
+                                        datetime.datetime.now(datetime.UTC).replace(
+                                            tzinfo=None
+                                        )
+                                    ),
+                                    **e.get("last_state", {}).get("terminated"),
+                                })
+                                if e.get("last_state", {}).get("terminated")
+                                else None
+                            )
+                        ),
+                    })
                     for e in pod.get("container_statuses", [])
                 ]
             ),
